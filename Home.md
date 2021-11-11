@@ -54,21 +54,28 @@ Copy `prerequisites.env.example` and name it `prerequisites.env`.  Edit this fil
 
 Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
 
-1. [Locate your organization's AWS VPC ID](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#view-vpc) and record it as the `"ParameterValue"` for `"ParameterKey": "AWSVpcId"` (ex. "vpc-4d4bec2b").  This is required for load balancer configuration and security group rules.  _NOTE: You may have to [create the AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#Create-VPC) if this is the first time your organization is using AWS.  This is typically setup by your administrator or central IT service._
-2. [Create 2 Subnets](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#AddaSubnet) in your VPC and record the IDs as a comma separated list in the `"ParameterValue"` for `"ParameterKey": "SubnetIds"` (ex. "subnet-d7ad4ca1,subnet-83a890da").  These will provide access to ECS, S3, and EFS components.
+You will need a VPC and 2 subnets created in advance.  Typically, your administrator or central IT service will create these for you.  You can request from them the VPC ID and Subnet IDs they want you to use.  Once you have the IDs, you will set them as the `"ParameterValue"` for the following keys.
+
+* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (ex. "vpc-4d4bec2b")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (ex. "subnet-d7ad4ca1,subnet-83a890da")
 
 #### S3 Bucket
 
 Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html): [Working with buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html)
 
-1. [Create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html) and record the bucket name as the `"ParameterValue"` for `"ParameterKey": "S3BucketName"` (ex. "lookup-service-bucket")
+The templates will create the S3 bucket.  All you need to do is to select the name you want to use for the bucket and set it as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": S3BucketName` - set to the name you want assigned to the S3 bucket
 
 #### EFS Mount
 
 Reference: * [Amazon Elastic File System - User Guide](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html): [Working with Amazon EFS Access Points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html)
 
-1. [Create an EFS database access point](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html#efs-access-poiont-create) and record the TODO as the `"ParameterValue"` for `"ParameterKey": "EFSDatabaseAccessPoint"` (ex. "lookup-service-filesystem)
+The templates will create the EFS drive and two access points for the database and authority files.  All you need to do is to select the names you want to use for these and set them as the `"ParameterValue"` for the following keys.
 
+* `"ParameterKey": EFSName` - set to the name you want assigned to the EFS drive
+* `"ParameterKey": EFSDatabaseAccessPoint` - set to the name you want assigned to the EFS access point for the database
+* `"ParameterKey": EFSAuthoritiesAccessPoint` - set to the name you want assigned to the EFS access point for the authority configuration files
 
 ### Run aws-prerequisites.yaml template
 
