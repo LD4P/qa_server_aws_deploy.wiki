@@ -46,26 +46,38 @@ The person running the templates must have permissions that allow them to provis
 
 ### Set values in `prerequisites.env`
 
-This section describes structures used by the templates that cannot be created or setup by a template.  The results of these steps will be recorded as `ParameterValue`s in `prerequisites.env`.  The env file is read by `aws-prerequisites.yaml` to complete the setup process.  For more information on all these steps, see [Required Background Knowledge](#required-background-knowledge) which includes links to official AWS documentation.
+This section describes how to set parameters in `prerequisites.env`.  The env file is read by `aws-prerequisites.yaml` to complete the setup process for prerequisite resources.
 
-Copy `prerequisites.env.example` and name it `prerequisites.env`.  Edit this file and update parameter values as instructed in the following steps.
+Copy `prerequisites.env.example` and name it with an `.env.` extension (e.g. `prerequisites.env`).  Edit this file and update parameter values as instructed in the following steps.
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: You can have multiple versions of `.prerequisites.env` to support multi-staged testing of deployments (e.g. `.prerequisites-staging.env`, `.prerequisites-production.env`).  The name of the file is passed to the template as part of the command to execute the `aws-prerequisites.yaml` template._ |
 
 #### AWS VPC ID
 
 Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
 
-You will need a VPC and 2 subnets created in advance.  Typically, your administrator or central IT service will create these for you.  You can request from them the VPC ID and Subnet IDs they want you to use.  Once you have the IDs, you will set them as the `"ParameterValue"` for the following keys.
+You will need a VPC and 2 subnets created in advance. Once you have the IDs, you will set them as the `"ParameterValue"` for the following keys.  
 
-* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (ex. "vpc-4d4bec2b")
-* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (ex. "subnet-d7ad4ca1,subnet-83a890da")
+* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (e.g. "vpc-4d4bec2b")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
+
+| |
+| - |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) Typically, your administrator or central IT service will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services. |
 
 #### S3 Bucket
 
 Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html): [Working with buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html)
 
-The templates will create the S3 bucket.  All you need to do is to select the name you want to use for the bucket and set it as the `"ParameterValue"` for the following key.
+The templates will create the S3 bucket.  All you need to do is select the name you want to use for the bucket and set it as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": S3BucketName` - set to the name you want assigned to the S3 bucket
+* `"ParameterKey": S3BucketName` - set to the name you want assigned to the S3 bucket (e.g. "lookup-bucket")
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you are using multi-staged testing of deployments, you will want have a bucket for each deployment (e.g. "lookup-staging-bucket", "lookup-production-bucket").  Set the appropriate value in the env file supporting each deployment._ |
 
 #### EFS Mount
 
@@ -73,14 +85,34 @@ Reference: * [Amazon Elastic File System - User Guide](https://docs.aws.amazon.c
 
 The templates will create the EFS drive and two access points for the database and authority files.  All you need to do is to select the names you want to use for these and set them as the `"ParameterValue"` for the following keys.
 
-* `"ParameterKey": EFSName` - set to the name you want assigned to the EFS drive
-* `"ParameterKey": EFSDatabaseAccessPoint` - set to the name you want assigned to the EFS access point for the database
-* `"ParameterKey": EFSAuthoritiesAccessPoint` - set to the name you want assigned to the EFS access point for the authority configuration files
+* `"ParameterKey": EFSName` - set to the name you want assigned to the EFS drive (e.g. "lookup-filesystem")
+* `"ParameterKey": EFSDatabaseAccessPoint` - set to the name you want assigned to the EFS access point for the database (e.g. "lookup-database-ap")
+* `"ParameterKey": EFSAuthoritiesAccessPoint` - set to the name you want assigned to the EFS access point for the authority configuration files (e.g. "lookup-authorities-ap")
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you are using multi-staged testing of deployments, you will want have an EFS mount for each deployment (e.g. "lookup-staging-filesystem", "lookup-production-filesystem", "lookup-staging-database-ap", "lookup-production-database-ap", "lookup-staging-authorities-ap", "lookup-production-authorities-ap").  Set the appropriate value in the env file supporting each deployment._ |
 
 ### Run aws-prerequisites.yaml template
 
+The command to create the template that creates the prerequisite resources is...
+
+```
+aws cloudformation create-stack --stack-name qa-server-prerequisites \
+    --template-body file://./aws-prerequisites.yaml \
+    --parameters file://./prerequisites.env
+```
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you used a name other than `.prerequisites.env`, pass that name as `--parameters`._ |
+
+
+TODO: What is stack-name and how is it used later in the process?
+
 
 ### Set values in `parameters.env`
+
 
 
 ### Run aws-cloudformation.yaml template
@@ -97,7 +129,6 @@ Upload the application and database docker images through [ECR console](https://
 
 TBD - tentatively - grab from Docker hub - need instructions
 
-# The remainder is under construction...
 
  To run the scripts, you must have enough admin privileges to be able to provision all the resources in the template.
 This deployment assumes that you have an AWS account, and an Identity and Access Management (IAM) account within your AWS account that allows enough access to create, update, and destroy all the necessary resources. If your IAM user lacks sufficient privileges, your deployment will stop with an error message telling you so.
