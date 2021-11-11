@@ -65,7 +65,7 @@ You will need a VPC and 2 subnets created in advance. Once you have the IDs, you
 
 | |
 | - |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) Typically, your administrator or central IT service will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services. |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Typically, your administrator or central IT service will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services._ |
 
 #### S3 Bucket
 
@@ -95,20 +95,59 @@ The templates will create the EFS drive and two access points for the database a
 
 ### Run aws-prerequisites.yaml template
 
+Reference: [AWS cloudformation commands](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/)
+
+#### Create the resource stack
+
+Reference: [AWS cloudformation - create-stack command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack.html)
+
 The command to create the template that creates the prerequisite resources is...
 
 ```
-aws cloudformation create-stack --stack-name qa-server-prerequisites \
+aws cloudformation create-stack --stack-name lookup-prerequisites \
     --template-body file://./aws-prerequisites.yaml \
     --parameters file://./prerequisites.env
 ```
+where,
+* `--stack-name` - a unique name to hold the created resources.  You will get an error if a stack with the name already exists.
+* `--template-body` - the path to `aws-prerequisites.yaml` template
+* `--parameters` - the path to `prerequisites.env` created in the [previous section](#set-values-in-prerequisitesenv)
 
 | |
 | --- |
 | ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you used a name other than `.prerequisites.env`, pass that name as `--parameters`._ |
 
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you are using multi-staged testing of deployments, you will want to name the stack accordingly (e.g. lookup-staging-prerequisites)._ |
 
-TODO: What is stack-name and how is it used later in the process?
+#### Check the status of the resource stack
+
+Reference: [AWS cloudformation - describe-stacks command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html)
+
+To check the status of the resources created by this template, execute the following command.
+
+```
+aws cloudformation describe-stacks --stack-name lookup-prerequisites
+```
+where,
+* `--stack-name` - is the name assigned with the `create-stack` command
+
+#### Destroy the resource stack
+
+Reference: [AWS cloudformation - delete-stack command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/delete-stack.html)
+
+During initial testing, you may have the need to recreate the resource stack.  Before running the `create-stack` command again, you will first need to delete the stack.
+
+```
+aws cloudformation destroy-stack --stack-name lookup-prerequisites
+```
+where,
+* `--stack-name` - is the name assigned with the `create-stack` command
+
+| |
+| --- |
+| ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Running this command cannot be undone.  The resources will be destroyed._ |
 
 
 ### Set values in `parameters.env`
