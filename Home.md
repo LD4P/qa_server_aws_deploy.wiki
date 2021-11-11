@@ -35,28 +35,7 @@ This primary deployment components are:
 
 ![Docker Components on AWS](https://user-images.githubusercontent.com/6855473/111784733-21498080-8892-11eb-86a1-fe15a8230502.png)
 
-## Prerequisites
-
-This section describes structures used by the templates that cannot be created or setup by a template.  The results of these steps will be recorded as `ParameterValue`s in `prerequisites.env`.  The env file is read by `aws-prerequisites.yaml` to complete the setup process.  For all these steps, see [[Required Background Knowledge]] for more information and links to documentation.
-
-Copy `prerequisites.env.example` and name it `prerequisites.env`.  Edit this file and update parameter values as instructed in the following steps.
-
-### AWS VPC ID
-
-Locate your AWS VPC ID.  For many organizations, this will already exist.  If it does not exist, it will need to be created.  This is typically setup by your administrator or central IT service.
-
-
-
-1. Record your organizations AWS VPC ID as the `"ParameterValue"` for `"ParameterKey": "AWSVpcId"` (ex. "vpc-4d4bec2b").  This is required for load balancer configuration and security group rules.  _NOTE: You may have to create the AWS VPC if this is the first time your organization is using AWS.  This is typically setup by your administrator or central IT service._
-2. Select 2 Subnets from your VPC and record the IDs as a comma separated list in the `"ParameterValue"` for `"ParameterKey": "SubnetIds"` (ex. "subnet-d7ad4ca1,subnet-83a890da")
-3. Create an S3 bucket and record the bucket name as the `"ParameterValue"` for `"ParameterKey": "S3BucketName"` (ex. TODO)
-4. Create an EFS database access point and record the TODO as the `"ParameterValue"` for `"ParameterKey": "EFSDatabaseAccessPoint"` (ex. TODO)
-
-### Setup AWS structures not created by templates
-
-
-
-### Setup permissions
+## Running the Templates
 
 The person running the templates must have permissions that allow them to provision the resources created by the templates.  Specifically, the user must be able to...
 
@@ -64,6 +43,44 @@ The person running the templates must have permissions that allow them to provis
 * request an S3 bucket ([S3 console](https://s3.console.aws.amazon.com/s3))
 * create EFS mounts ([EFS console](https://console.aws.amazon.com/efs#/file-systems))
 * set up IAM access roles ([IAM dashboard](https://console.aws.amazon.com/iam/home?#/home))
+
+### Set values in `prerequisites.env`
+
+This section describes structures used by the templates that cannot be created or setup by a template.  The results of these steps will be recorded as `ParameterValue`s in `prerequisites.env`.  The env file is read by `aws-prerequisites.yaml` to complete the setup process.  For more information on all these steps, see [Required Background Knowledge](#required-background-knowledge) which includes links to official AWS documentation.
+
+Copy `prerequisites.env.example` and name it `prerequisites.env`.  Edit this file and update parameter values as instructed in the following steps.
+
+#### AWS VPC ID
+
+Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
+
+1. [Locate your organization's AWS VPC ID](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#view-vpc) and record it as the `"ParameterValue"` for `"ParameterKey": "AWSVpcId"` (ex. "vpc-4d4bec2b").  This is required for load balancer configuration and security group rules.  _NOTE: You may have to [create the AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#Create-VPC) if this is the first time your organization is using AWS.  This is typically setup by your administrator or central IT service._
+2. [Create 2 Subnets](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#AddaSubnet) in your VPC and record the IDs as a comma separated list in the `"ParameterValue"` for `"ParameterKey": "SubnetIds"` (ex. "subnet-d7ad4ca1,subnet-83a890da").  These will provide access to ECS, S3, and EFS components.
+
+#### S3 Bucket
+
+Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html): [Working with buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html)
+
+1. [Create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html) and record the bucket name as the `"ParameterValue"` for `"ParameterKey": "S3BucketName"` (ex. "lookup-service-bucket")
+
+#### EFS Mount
+
+Reference: * [Amazon Elastic File System - User Guide](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html): [Working with Amazon EFS Access Points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html)
+
+1. [Create an EFS database access point](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html#efs-access-poiont-create) and record the TODO as the `"ParameterValue"` for `"ParameterKey": "EFSDatabaseAccessPoint"` (ex. "lookup-service-filesystem)
+
+
+### Run aws-prerequisites.yaml template
+
+
+### Set values in `parameters.env`
+
+
+### Run aws-cloudformation.yaml template
+
+
+
+# UNDER CONSTRUCTION BEYOND THIS POINT
 
 ### Upload docker images
 
