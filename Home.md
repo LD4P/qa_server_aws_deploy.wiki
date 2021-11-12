@@ -1,5 +1,22 @@
 # Deploying QA Authority Lookup Service to AWS
 
+## Overview for Deploying to AWS Using CloudFormation Templates
+
+We provide CloudFormation templates that help with the process of deploying an Authoritative Data Lookup Service to Amazon Web Services (AWS).  The Docker Components will be deployed to various AWS services.  Prior to beginning the deploy process, you will need to have basic knowledge of AWS services being used.
+
+* [[Required Background Knowledge]]
+* [[Architecture]]
+* [[Deploying with Templates]]
+  * [[Set prerequisites parameters]]
+  * [[Run prerequisites template]]
+  * [[Manual steps between running templates]]
+  * [[Set deploy parameters]]
+  * [[Run deploy template]]
+
+
+**Underconstruction - Remaining content is being split into the files listed above.**
+
+
 ## Overview
 
 We provide templates that help with the process of deploying an Authoritative Data Lookup Service to Amazon Web Services (AWS).  The Docker Components will be deployed to various AWS services.  Prior to beginning the deploy process, you will need to have basic knowledge of AWS services being used.
@@ -106,7 +123,8 @@ The command to create the template that creates the prerequisite resources is...
 ```
 aws cloudformation create-stack --stack-name lookup-prerequisites \
     --template-body file://./aws-prerequisites.yaml \
-    --parameters file://./prerequisites.env
+    --parameters file://./prerequisites.env \
+    --capabilities CAPABILITY_IAM
 ```
 where,
 * `--stack-name` - a unique name to hold the created resources.  You will get an error if a stack with the name already exists.
@@ -133,14 +151,23 @@ aws cloudformation describe-stacks --stack-name lookup-prerequisites
 where,
 * `--stack-name` - is the name assigned with the `create-stack` command
 
-#### Destroy the resource stack
+If status reports as:
+* `"StackStatus": "ROLLBACK_IN_PROGRESS"` - an error occurred
+* `"StackStatus": "CREATE_IN_PROGRESS"` - the stack was successfully created
+* `"StackStatus": "CREATE_COMPLETE"` - the stack was successfully created
+
+You should also see a list of `"Outputs"` that include the resources created in the stack (e.g. S3 bucket, EFS mount)
+
+You can get more information about errors and created resources in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home)
+
+#### Delete the resource stack
 
 Reference: [AWS cloudformation - delete-stack command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/delete-stack.html)
 
 During initial testing, you may have the need to recreate the resource stack.  Before running the `create-stack` command again, you will first need to delete the stack.
 
 ```
-aws cloudformation destroy-stack --stack-name lookup-prerequisites
+aws cloudformation delete-stack --stack-name lookup-prerequisites
 ```
 where,
 * `--stack-name` - is the name assigned with the `create-stack` command
@@ -150,8 +177,15 @@ where,
 | ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Running this command cannot be undone.  The resources will be destroyed._ |
 
 
+### Manual steps before running the next template
+
+Between executing aws-cloudformation.yaml and aws-prerequisites.yaml, do the following manual steps
+* place the app’s .env file in the root of S3 bucket
+* load authority files onto the EFS drive by putting them in the `/authorities` directory in S3 and wait for datasync to copy them to EFS
+
 ### Set values in `parameters.env`
 
+* populate the parameters.env with the outputs from prerequisites
 
 
 ### Run aws-cloudformation.yaml template
