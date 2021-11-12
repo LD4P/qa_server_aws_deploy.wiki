@@ -21,4 +21,4 @@ aws_secret_access_key = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ----
 
-[Previous](Architecture) | [Next](Set prerequisites parameters)
+[Previous](Architecture) | [Next](Set-prerequisites-parameters)

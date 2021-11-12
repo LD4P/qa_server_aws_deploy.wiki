@@ -6,9 +6,9 @@ This section describes how to set parameters in `prerequisites.env`.  The env fi
 
 Copy `prerequisites.env.example` and name it with a `.env` extension (e.g. `prerequisites.env`).  Edit this file and update parameter values as instructed in the following steps.
 
-| | |
-| --- | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  | _NOTE: You can have multiple versions of `.prerequisites.env` to support multi-staged testing of deployments (e.g. `.prerequisites-staging.env`, `.prerequisites-production.env`).  The name of the file is passed to the template as part of the command to execute the `aws-prerequisites.yaml` template._ |
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _You can have multiple versions of `.prerequisites.env` to support multi-staged testing of deployments (e.g. `.prerequisites-staging.env`, `.prerequisites-production.env`).  The name of the file is passed to the template as part of the command to execute the `aws-prerequisites.yaml` template._ |
 
 ### AWS VPC ID
 
@@ -33,7 +33,7 @@ The templates will create the S3 bucket.  All you need to do is select the name 
 
 | |
 | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you are using multi-staged testing of deployments, you will want have a bucket for each deployment (e.g. "lookup-staging-bucket", "lookup-production-bucket").  Set the appropriate value in the env file supporting each deployment._ |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _If you are using multi-staged testing of deployments, you will want have a bucket for each deployment (e.g. "lookup-staging-bucket", "lookup-production-bucket").  Set the appropriate value in the env file supporting each deployment._ |
 
 ### EFS Mount
 
@@ -47,7 +47,7 @@ The templates will create the EFS drive and two access points for the database a
 
 | |
 | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _NOTE: If you are using multi-staged testing of deployments, you will want have an EFS mount for each deployment (e.g. "lookup-staging-filesystem", "lookup-production-filesystem", "lookup-staging-database-ap", "lookup-production-database-ap", "lookup-staging-authorities-ap", "lookup-production-authorities-ap").  Set the appropriate value in the env file supporting each deployment._ |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _If you are using multi-staged testing of deployments, you will want have an EFS mount for each deployment (e.g. "lookup-staging-filesystem", "lookup-production-filesystem", "lookup-staging-database-ap", "lookup-production-database-ap", "lookup-staging-authorities-ap", "lookup-production-authorities-ap").  Set the appropriate value in the env file supporting each deployment._ |
 
 
 ----
