@@ -9,4 +9,4 @@
 
 ----
 
-[Previous](Manual-steps-between-running-templates) | [Next](Run-deploy-template)
+[Previous](Upload-files-to-S3) | [Next](Run-deploy-template)

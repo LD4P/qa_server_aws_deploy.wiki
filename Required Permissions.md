@@ -24,4 +24,4 @@ aws_secret_access_key = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ----
 
-[Previous](Architecture) | [Next](Consoles and Command Line Interface)
+[Previous](Architecture) | [Next](Consoles-and-Command-Line-Interface)

@@ -67,6 +67,24 @@ where,
 | ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Running this command cannot be undone.  The resources will be destroyed._ |
 
 
+## Validation and Outputs
+
+You can confirm the status of the stack creation process and get information about the outputs of the prerequisites template in the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).
+
+* find the stack with the name you used for `--stack-name` while executing the `create-stack` command
+* the status should be `CREATE_COMPLETE` when the create process completes  (If the status is `CREATE_IN_PROGRESS`, the create process is still running.)
+* click on the stack's name
+* click on the Outputs tab
+
+From Outputs tab, make note of the following as this information will be needed in later steps.
+
+* AuthorityAccessPointId
+* DatabaseAccessPointId
+* S3BucketName (name you assigned in [[Set prerequisites parameters]])
+* S3ToEfsTask
+* VolumeId
+
+
 ----
 
-[Previous](Set-prerequisites-parameters) | [Next](Manual-steps-between-running-templates)
+[Previous](Set-prerequisites-parameters) | [Next](Upload-files-to-S3)

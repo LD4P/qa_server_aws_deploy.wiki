@@ -8,7 +8,7 @@ The basic steps for deploying with the templates are:
 
 * [[Set prerequisites parameters]]
 * [[Run prerequisites template]]
-* [[Manual steps between running templates]]
+* [[Upload files to S3]]
 * [[Set deploy parameters]]
 * [[Run deploy template]]
 
