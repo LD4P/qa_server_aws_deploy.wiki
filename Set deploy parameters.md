@@ -2,9 +2,60 @@
 
 ## Set values in `parameters.env`
 
-* populate the parameters.env with the outputs from prerequisites
+### AWS VPC ID and Subnet Ids
 
-**Coming Soon**
+Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
+
+These are the same VPC and subnet ids used in the prerequisites parameters.  Copy the values from the prerequisites parameters file (e.g. prerequisites.env) to the `"ParameterValue"` for the following keys.
+
+* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (e.g. "vpc-4d4bec2b")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
+
+
+### Task Definition Name
+
+The Task Definition Name (e.g. lookup-task-definition) is a name you assign for the results of the docker process that defines the two containers (i.e. application and database) and their volumes, and assigns network, memory, and cpu resources to each.  Set that name as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": "TaskDefinitionName"` - assigned name for the task definition
+
+
+### S3 Bucket
+
+Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html): [Working with buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html)
+
+This is the S3 bucket name you assigned in [[Set prerequisites parameters]] in section [S3 Bucket](Set-prerequisites-parameters#S3-Bucket).  Use that same name as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": S3BucketName` - set to the name you assigned to the S3 bucket (e.g. "lookup-bucket")
+
+
+### Env FileName
+
+This is the name of the `.env` file (e.g. `staging.env`, `production.env`) you created in [[Upload files to S3]] in section [Upload .env in S3](Upload-files-to-S3#Upload-env-in-S3).  Use that file name as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": "EnvFileName"` - name of `.env` file uploaded to S3
+
+
+### Domain Name
+
+The Domain Name is the domain portion of the URL where you application will be accessed (e.g. `"qa-authority-lookup.your_institution.edu"`).  You need to own this domain.  Use the domain name as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": "DomainName"` - domain name where you application will be accessed
+
+
+### Image Location
+
+The Image Location is the URI of the `ld4p/qa_authority_lookup` image you want to use.  The latest public image is available from AWS ECR at `public.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup:latest`.  The complete list of tags is available at [ld4p/qa_authority_lookup in the Public Gallery](https://gallery.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup) under the Image tags tab.  Set the URI of the image you want to use as the `"ParameterValue"` for the following key.
+
+* `"ParameterKey": "ImageLocation"` - 
+
+
+### Volume ID and Access Points
+
+The Volume ID and Access Points are outputs from the prerequisites template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-prerequisites-template#Validation-and-Outputs) section in [[Run prerequisites template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys.
+
+* `"ParameterKey": "VolumeId"` - 
+* `"ParameterKey": "AuthorityAccessPointId"` - EFS Access Point for the authority configuration files
+* `"ParameterKey": "DatabaseAccessPointId"` - EFS Access Point for the database
 
 
 ----
