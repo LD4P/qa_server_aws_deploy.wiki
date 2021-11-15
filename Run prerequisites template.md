@@ -8,18 +8,23 @@ Reference: [AWS cloudformation commands](https://docs.aws.amazon.com/cli/latest/
 
 Reference: [AWS cloudformation - create-stack command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack.html)
 
-The command to create the template that creates the prerequisite resources is...
+The command to create the stack that creates the prerequisite resources is...
 
 ```
 aws cloudformation create-stack --stack-name lookup-prerequisites \
+    --profile lookup-cloudformation-user \
     --template-body file://./aws-prerequisites.yaml \
     --parameters file://./prerequisites.env \
+    --role-arn arn:aws:iam::<your_account_id>:role/lookup-cloudformation-role \
     --capabilities CAPABILITY_IAM
 ```
 where,
 * `--stack-name` - a unique name to hold the created resources.  You will get an error if a stack with the name already exists.
+* `--profile` - is the name of the credentials in `.aws/credentials` as setup in [[Required Permissions]]
 * `--template-body` - the path to `aws-prerequisites.yaml` template
-* `--parameters` - the path to `prerequisites.env` created in the [previous section](#set-values-in-prerequisitesenv)
+* `--parameters` - the path to `prerequisites.env` created in the [[Set prerequisites parameters]]
+* `--role-arn` - your AWS Administrator will provide you this value which identifies the role that is executing the command
+* `--capabilities CAPABILITY_IAM` - indicates that you are aware that this template can affect permissions in your AWS account (e.g. create new AWS Identity and Access Management (IAM) users)
 
 | |
 | --- |
