@@ -23,4 +23,4 @@ This primary deployment components are:
 
 ----
 
-[Previous](Required-Background-Knowledge) | [Next](Deploying-with-Templates)
+[Previous](Required-Background-Knowledge) | [Next](Required-Permissions)
