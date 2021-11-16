@@ -16,12 +16,12 @@ Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.
 
 You will need a VPC and 2 subnets created in advance. Once you have the IDs, you will set them as the `"ParameterValue"` for the following keys.  
 
-* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (e.g. "vpc-4d4bec2b")
-* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
+* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your AWS Administrator) (e.g. "vpc-4d4bec2b")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your AWS Administrator) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
 
 | |
 | - |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Typically, your administrator or central IT service will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services._ |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Typically, your AWS Administrator will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services._ |
 
 ### S3 Bucket
 

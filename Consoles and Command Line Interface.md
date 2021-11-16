@@ -14,7 +14,7 @@ You may want to access areas of the AWS User Interface through your browser to g
 
 | |
 | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _These pages require a login.  Accessing them when not logged in will redirect you to AWS standard login page.  Some institutions have their own login page.  Ask you AWS administrator for more information on how to login to AWS under your institution's account._ |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _These pages require a login.  Accessing them when not logged in will redirect you to AWS standard login page.  Some institutions have their own login page.  Ask you AWS Administrator for more information on how to login to AWS under your institution's account._ |
 
 ### AWS Command Line Interface (CLI)
 

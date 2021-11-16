@@ -8,8 +8,8 @@ Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.
 
 These are the same VPC and subnet ids used in the prerequisites parameters.  Copy the values from the prerequisites parameters file (e.g. prerequisites.env) to the `"ParameterValue"` for the following keys.
 
-* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your admin) (e.g. "vpc-4d4bec2b")
-* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your admin) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
+* `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your AWS Administrator) (e.g. "vpc-4d4bec2b")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your AWS Administrator) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
 
 
 ### Task Definition Name
