@@ -61,8 +61,7 @@ During initial testing, you may have the need to recreate the resource stack.  B
 
 | |
 | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) Before attempting to delete the stack, the S3 bucket must be empty or the delete will fail.  You will not see this on the command line.  You will need to view the status in the CloudFormation console_ |
-
+| ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Before attempting to delete the stack, the S3 bucket must be empty or the delete will fail.  You will not see this on the command line.  You will need to view the status in the CloudFormation console._ |
 
 Empty the S3 bucket:
 ```
