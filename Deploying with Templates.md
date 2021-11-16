@@ -27,8 +27,8 @@ This is not required, but you will have to adjust paths in the commands if files
 The basic steps for the initial deploy to AWS with the templates are:
 
 * [[Notes on assigning names]]
-* [[Set prerequisites parameters]]
-* [[Run prerequisites template]]
+* [[Set resources parameters]]
+* [[Run resource allocation template]]
 * [[Upload files to S3]]
 * [[Set deploy parameters]]
 * [[Run deploy template]]

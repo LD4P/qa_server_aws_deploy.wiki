@@ -1,10 +1,10 @@
 [back to Overview](Home)
 
-## Set values in `prerequisites.env`
+## Set values in `resources-parameters.env`
 
-This section describes how to set parameters in `prerequisites.env`.  The env file is read by `aws-prerequisites.yaml` to complete the setup process for prerequisite resources.
+This section describes how to set parameters in `resources-parameters.env`.  The env file is read by `aws-resources.yaml` to complete the setup process for allocating resources.
 
-Copy `prerequisites.env.example` and name it with a `.env` extension (e.g. `prerequisites.env`).  Edit this file and update parameter values as instructed in the following steps.
+Copy `resources-parameters.env.example` and name it with a `.env` extension (e.g. `resources-parameters.env`).  Edit this file and update parameter values as instructed in the following steps.
 
 
 ### AWS VPC ID
@@ -43,4 +43,4 @@ The templates will create the EFS drive and two access points for the database a
 
 ----
 
-[Previous](Deploying-with-Templates) | [Next](Run-prerequisites-template)
+[Previous](Deploying-with-Templates) | [Next](Run-resource-allocation-template)

@@ -2,7 +2,7 @@
 
 ## Upload files to S3
 
-Between executing `aws-cloudformation.yaml` and `aws-prerequisites.yaml`, there are several files that need to be copied to the newly created S3 storage area.
+Between executing `aws-resources.yaml` and `aws-deploy.yaml`, there are several files that need to be copied to the newly created S3 storage area.
 
 ### Upload .env in S3
 
@@ -43,7 +43,7 @@ Follow other notes in `env.example` to determine if there are other changes you 
 
 #### Put the `.env` file in S3 bucket
 
-Copy the `.env` file in the root of the S3 bucket created by the `aws-prerequisites.yaml` template.  See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
+Copy the `.env` file in the root of the S3 bucket created by the `aws-resources.yaml` template.  See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
 
 
 ## Upload authority files in S3
@@ -82,11 +82,11 @@ Local authorities are simple controlled vocabularies with terms defined in a `.y
 
 ### About EFS and DataSync
 
-The final step is for the contents of the S3 bucket to get copied to the EFS drive. This task is handled by an AWS service called DataSync, which was configured for you when you ran the prerequisites template. The DataSync task will automatically upload the contents of the authorities folder into the EFS drive, where the application can read the authority files it contains, and it will keep uploading the contents of the S3 bucket once an hour. 
+The final step is for the contents of the S3 bucket to get copied to the EFS drive. This task is handled by an AWS service called DataSync, which was configured for you when you ran the resource allocation template. The DataSync task will automatically upload the contents of the authorities folder into the EFS drive, where the application can read the authority files it contains, and it will keep uploading the contents of the S3 bucket once an hour. 
 
 If you want to add more authority files to the application, DataSync will copy them over once per hour; conversely, if you want to remove authority files from the application, simply remove them from the S3 bucket and DataSync will remove them from the application the next time it runs.
 
-If you don't want to wait an hour, you can manually run the DataSync task from the web console. To do that, open up your AWS account's [DataSync web console](https://console.aws.amazon.com/datasync/home) and you will see a list of Task IDs. One of those Task IDs should match the S3ToEfsTask output from the prerequisites template; click on it to open up the task. Next you should see an **Overview** pane showing the last time the task was run. Below that are several tabs; the **Location** tab should show a **Source location** pane specifying your S3 bucket, and a **Destination location** pane with the EFS drive. The "File share" listed for the EFS drive should match the VolumeId output from the prerequisites template. At the top of this page you should see a **Start** menu. Click on it and then select "Start with defaults" to run the task. This will immediately begin copying the contents of the S3 bucket to the EFS drive.
+If you don't want to wait an hour, you can manually run the DataSync task from the web console. To do that, open up your AWS account's [DataSync web console](https://console.aws.amazon.com/datasync/home) and you will see a list of Task IDs. One of those Task IDs should match the S3ToEfsTask output from the resource allocation template; click on it to open up the task. Next you should see an **Overview** pane showing the last time the task was run. Below that are several tabs; the **Location** tab should show a **Source location** pane specifying your S3 bucket, and a **Destination location** pane with the EFS drive. The "File share" listed for the EFS drive should match the VolumeId output from the resource allocation template. At the top of this page you should see a **Start** menu. Click on it and then select "Start with defaults" to run the task. This will immediately begin copying the contents of the S3 bucket to the EFS drive.
 
 
 ## How to copy files to S3
@@ -106,7 +106,7 @@ aws s3 cp FILE_TO_COPY s3://YOUR_BUCKET_NAME/DIRECTORY_PATH/
 
 where,
 * `FILE_TO_COPY` should be replaced with the actual name of the `.env` file on you local file system with the name you assigned (e.g. `staging.env`, `production.env`)
-* `YOUR_BUCKET_NAME` should be replaced with the name you assigned for the S3 bucket in the prerequisites parameter file (See [[Set prerequisites parameters]]).
+* `YOUR_BUCKET_NAME` should be replaced with the name you assigned for the S3 bucket in the resources parameters file (See [[Set resources parameters]]).
 * `DIRECTORY_PATH` is the path where the file should live in S3.  Do not add a `DIRECTORY_PATH` if the file should live at root.  
 
 | |
@@ -170,4 +170,4 @@ The following are the basic steps, at the time of writing, for uploading files t
 
 ----
 
-[Previous](Run-prerequisites-template) | [Next](Set-deploy-parameters)
+[Previous](Run-resource-allocation-template) | [Next](Set-deploy-parameters)

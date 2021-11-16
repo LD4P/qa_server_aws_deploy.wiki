@@ -17,10 +17,10 @@ Example names are for a single deploy environment.  Many institutions follow a m
 
 Assuming support of development, staging, and production multi-deploy environments, one possible approach to naming would be to include abbreviations for each environment in the name.
 
-File names would include the abbreviation.  For example, `prerequisites.env` would become:
-* prerequisites-dev.env
-* prerequisites-stg.env
-* prerequisites-prod.env
+File names would include the abbreviation.  For example, `resources-parameters.env` would become:
+* resources-parameters-dev.env
+* resources-parameters-stg.env
+* resources-parameters-prod.env
 
 Key names would also include the abbreviation.  For example, the value for S3 bucket names would become:
 * lookup-dev-bucket
@@ -29,4 +29,4 @@ Key names would also include the abbreviation.  For example, the value for S3 bu
 
 ----
 
-[Previous](Deploying-with-Templates) | [Next](Set-prerequisites-parameters)
+[Previous](Deploying-with-Templates) | [Next](Set-resources-parameters)

@@ -6,7 +6,7 @@
 
 Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
 
-These are the same VPC and subnet ids used in the prerequisites parameters.  Copy the values from the prerequisites parameters file (e.g. prerequisites.env) to the `"ParameterValue"` for the following keys.
+These are the same VPC and subnet ids used in the resources parameters.  Copy the values from the resources parameters file (e.g. resources-parameters.env) to the `"ParameterValue"` for the following keys.
 
 * `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your AWS Administrator) (e.g. "vpc-4d4bec2b")
 * `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your AWS Administrator) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
@@ -23,7 +23,7 @@ The Task Definition Name (e.g. lookup-task-definition) is a name you assign for 
 
 Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html): [Working with buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html)
 
-This is the S3 bucket name you assigned in [[Set prerequisites parameters]] in section [S3 Bucket](Set-prerequisites-parameters#S3-Bucket).  Use that same name as the `"ParameterValue"` for the following key.
+This is the S3 bucket name you assigned in [[Set resources parameters]] in section [S3 Bucket](Set-resources-parameters#S3-Bucket).  Use that same name as the `"ParameterValue"` for the following key.
 
 * `"ParameterKey": S3BucketName` - name you assigned to the S3 bucket (e.g. "lookup-bucket")
 
@@ -51,7 +51,7 @@ The Image Location is the full path to the `ld4p/qa_authority_lookup` container 
 
 ### Volume ID and Access Points
 
-The Volume ID and Access Points are outputs from the prerequisites template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-prerequisites-template#Validation-and-Outputs) section in [[Run prerequisites template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys.
+The Volume ID and Access Points are outputs from the resource allocation template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-resource-allocation-template#Validation-and-Outputs) section in [[Run resource allocation template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys.
 
 The VolumeId is the ID of the volume where the database and authority files are stored. This is an EFS volume that must exist for the application to launch. The EFS volume must contain two access points that are specified in the next two parameters.
 
