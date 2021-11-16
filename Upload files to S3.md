@@ -43,12 +43,12 @@ Follow other notes in `env.example` to determine if there are other changes you 
 
 #### Put the `.env` file in S3 bucket
 
-Copy the `.env` file in the root of the S3 bucket created by the `aws-prerequisites.yaml` template.  See (#How-to-copy-files-to-S3) for more information on the copy process.
+Copy the `.env` file in the root of the S3 bucket created by the `aws-prerequisites.yaml` template.  See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
 
 
 ## Upload authority files in S3
 
-Authorities are select in by placing the authority config files and associated files for the authorities you want to support under the `/authorities` directory in S3.  Specific locations under `/authorities/` is dependent on the type of authority. See (#How-to-copy-files-to-S3) for more information on the copy process.
+Authorities are select in by placing the authority config files and associated files for the authorities you want to support under the `/authorities` directory in S3.  Specific locations under `/authorities/` is dependent on the type of authority. See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
 
 By placing authority files under the `/athorities/` directory in S3, the files will be copied to EFS through datasync.
 
