@@ -14,4 +14,4 @@ The basic steps for deploying with the templates are:
 
 ----
 
-[Previous](Consoles and Command Line Interface) | [Next](Set-prerequisites-parameters)
+[Previous](Consoles-and-Command-Line-Interface) | [Next](Set-prerequisites-parameters)

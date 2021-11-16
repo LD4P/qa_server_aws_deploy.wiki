@@ -24,6 +24,8 @@ Reference:
 
 You will need access to the AWS CLI for some of the setup steps.  Links to specific documentation will be in the instructions where they are used.  You will need to [install the latest CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) before proceeding.  
 
+| |
+| --- |
 | ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png)  _You can check the current installed version of the AWS CLI using `aws --version`._ |
 
 ----
