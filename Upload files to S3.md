@@ -117,18 +117,34 @@ where,
 Examples:
 Copy `.env` to root
 ```
-aws s3 cp .env s3://lookup_bucket/
+aws s3 cp .env s3://lookup-bucket/
+```
+
+Verify file was copied
+```
+aws s3 ls s3://lookup-bucket/
 ```
 
 Copy local authority to `authorities`
 ```
-aws s3 cp property_type.yml s3://lookup_bucket/authorities/
+aws s3 cp property_type.yml s3://lookup-bucket/authorities/
+```
+
+Verify file was copied
+```
+aws s3 ls s3://lookup-bucket/authorities/ 
 ```
 
 Copy linked data authority to `authorities`
 ```
-aws s3 cp agrovoc_direct.json s3://lookup_bucket/authorities/linked_data/
-aws s3 cp agrovoc_direct_validation.yml s3://lookup_bucket/authorities/linked_data/scenarios/
+aws s3 cp agrovoc_direct.json s3://lookup-bucket/authorities/linked_data/
+aws s3 cp agrovoc_direct_validation.yml s3://lookup-bucket/authorities/linked_data/scenarios/
+```
+
+Verify files were copies
+```
+aws s3 ls s3://lookup-bucket/authorities/linked_data/
+aws s3 ls s3://lookup-bucket/authorities/linked_data/scenarios/
 ```
 
 | |
