@@ -37,9 +37,9 @@ This is the name of the `.env` file you created in [[Upload files to S3]] in sec
 
 ### Domain Name
 
-The Domain Name is the domain portion of the URL where you application will be accessed.  You need to own or control this domain.  An SSL certificate for the domain will be provisioned by the template.  Use the domain name as the `"ParameterValue"` for the following key.
+The Domain Name is the domain portion of the URL where your application will be accessed.  You need to own or control this domain.  An SSL certificate for the domain will be provisioned by the template.  Use the domain name as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": "DomainName"` - domain name where you application will be accessed (e.g. `"qa-authority-lookup.your-institution.edu"`)
+* `"ParameterKey": "DomainName"` - domain name where your application will be accessed (e.g. `"qa-authority-lookup.your-institution.edu"`)
 
 
 ### Image Location

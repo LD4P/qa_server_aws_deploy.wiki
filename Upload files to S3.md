@@ -31,6 +31,7 @@ AUTHORITIES_PATH=authorities
 
 You will also need to set database information.  Docker will create the database users with the passwords assigned in the environment variables when it creates the database the first time.
 
+* MYSQL_DATABASE
 * MYSQL_USER
 * MYSQL_PASSWORD
 * MYSQL_ROOT_PASSWORD
