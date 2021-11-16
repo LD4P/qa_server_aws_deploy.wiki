@@ -9,6 +9,7 @@ We provide CloudFormation templates that help with the process of deploying an A
 * [[Required Permissions]]
 * [[Consoles and Command Line Interface]]
 * [[Deploying with Templates]]
+  * [[Notes on assigning names]]
   * [[Set prerequisites parameters]]
   * [[Run prerequisites template]]
   * [[Upload files to S3]]

@@ -16,7 +16,7 @@ These are the same VPC and subnet ids used in the prerequisites parameters.  Cop
 
 The Task Definition Name (e.g. lookup-task-definition) is a name you assign for the results of the docker process that defines the two containers (i.e. application and database) and their volumes, and assigns network, memory, and cpu resources to each.  Set that name as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": "TaskDefinitionName"` - assigned name for the task definition
+* `"ParameterKey": "TaskDefinitionName"` - assigned name for the task definition (e.g. lookup-task-definition)
 
 
 ### S3 Bucket
@@ -25,37 +25,43 @@ Reference: [Amazon Simple Storage Service - User Guide](https://docs.aws.amazon.
 
 This is the S3 bucket name you assigned in [[Set prerequisites parameters]] in section [S3 Bucket](Set-prerequisites-parameters#S3-Bucket).  Use that same name as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": S3BucketName` - set to the name you assigned to the S3 bucket (e.g. "lookup-bucket")
+* `"ParameterKey": S3BucketName` - name you assigned to the S3 bucket (e.g. "lookup-bucket")
 
 
 ### Env FileName
 
-This is the name of the `.env` file (e.g. `staging.env`, `production.env`) you created in [[Upload files to S3]] in section [Upload .env in S3](Upload-files-to-S3#Upload-env-in-S3).  Use that file name as the `"ParameterValue"` for the following key.
+This is the name of the `.env` file you created in [[Upload files to S3]] in section [Upload .env in S3](Upload-files-to-S3#Upload-env-in-S3).  Use that file name as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": "EnvFileName"` - name of `.env` file uploaded to S3
+* `"ParameterKey": "EnvFileName"` - name of `.env` file uploaded to S3 (e.g. ".env")
 
 
 ### Domain Name
 
-The Domain Name is the domain portion of the URL where you application will be accessed (e.g. `"qa-authority-lookup.your_institution.edu"`).  You need to own this domain.  Use the domain name as the `"ParameterValue"` for the following key.
+The Domain Name is the domain portion of the URL where you application will be accessed.  You need to own or control this domain.  A certificate for the domain will be provisioned by the template.  Use the domain name as the `"ParameterValue"` for the following key.
 
-* `"ParameterKey": "DomainName"` - domain name where you application will be accessed
+* `"ParameterKey": "DomainName"` - domain name where you application will be accessed (e.g. `"qa-authority-lookup.your_institution.edu"`)
 
 
 ### Image Location
+ 
+The Image Location is the full path to the `ld4p/qa_authority_lookup` container image you want to use.  The latest public image is available from AWS ECR at `public.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup:latest`.  The complete list of tags is available at [ld4p/qa_authority_lookup in the Public Gallery](https://gallery.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup) under the Image tags tab.  Set the URI of the image you want to use as the `"ParameterValue"` for the following key.
 
-The Image Location is the URI of the `ld4p/qa_authority_lookup` image you want to use.  The latest public image is available from AWS ECR at `public.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup:latest`.  The complete list of tags is available at [ld4p/qa_authority_lookup in the Public Gallery](https://gallery.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup) under the Image tags tab.  Set the URI of the image you want to use as the `"ParameterValue"` for the following key.
-
-* `"ParameterKey": "ImageLocation"` - 
+* `"ParameterKey": "ImageLocation"` - URI of image for the application (e.g. "public.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup:latest")
 
 
 ### Volume ID and Access Points
 
 The Volume ID and Access Points are outputs from the prerequisites template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-prerequisites-template#Validation-and-Outputs) section in [[Run prerequisites template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys.
 
-* `"ParameterKey": "VolumeId"` - 
-* `"ParameterKey": "AuthorityAccessPointId"` - EFS Access Point for the authority configuration files
-* `"ParameterKey": "DatabaseAccessPointId"` - EFS Access Point for the database
+The VolumeId is the ID of the volume where the database and authority files are stored. This is an EFS volume that must exist for the application to launch. The EFS volume must contain two access points that are specified in the next two parameters.
+
+The AuthorityAccessPointId is the EFS Access Point ID of the volume where the authority files are stored. This will map to the application's authority file volume, and it should contain at least one authority file. If no authority files are found, the application will still launch, and static portions will display, but the Authorities, Check Status, and Monitor Status pages may behave unpredictably.
+
+The DatabaseAccessPointId is the EFS Access Point ID of the volume where the database is stored. This can be empty at first launch, and it should be reused in subsequent launches if persistence of the data is desired.
+
+* `"ParameterKey": "VolumeId"` - Volume ID for the EFS Filesystem (e.g. ""fs-XXXXXXXXXXXXXXXXX") 
+* `"ParameterKey": "AuthorityAccessPointId"` - EFS Access Point for the authority configuration files (e.g. "fsap-XXXXXXXXXXXXXXXXX")
+* `"ParameterKey": "DatabaseAccessPointId"` - EFS Access Point for the database (e.g. "fsap-XXXXXXXXXXXXXXXXX")
 
 
 ----

@@ -17,9 +17,7 @@ Make a copy of the application's example `.env` file ([LD4P/qa_server_container/
 Edit the `.env` file to update the environment variables to match your setup.  Many of the example values can be used as is.  Values you will want to update include:
 
 * RAILS_ENV - set to the environment that the current deploy is creating (e.g. `development`, `staging`, `production`)
-* RELOAD_TOKEN - This allows you to start long running tasks from the web browser by including this token as part of the command.
-
-Follow other notes in `env.example` to determine if there are other changes you would like to make.
+* RELOAD_TOKEN - This allows you to start long running tasks from the web browser by including this token as part of the command.  Update it to a unique alpha-numeric string.
 
 ##### authorities path variable
 
@@ -36,6 +34,11 @@ You will also need to set database information.  Docker will create the database
 * MYSQL_USER
 * MYSQL_PASSWORD
 * MYSQL_ROOT_PASSWORD
+
+
+##### additional changes
+
+Follow other notes in `env.example` to determine if there are other changes you would like to make.
 
 
 #### Put the `.env` file in S3 bucket
@@ -96,15 +99,15 @@ Reference: [S3 CLI Commands](https://docs.aws.amazon.com/cli/latest/reference/s3
 
 Prerequisite: [Install AWS CLI](Consoles-and-Command-Line-Interface#AWS-Command-Line-Interface-CLI)
 
-In a terminal window, execute a command like:
+The following is the basic form of the command for uploading a file to S3 from the command line.  In a terminal window, execute a command like:
 ```
 aws s3 cp FILE_TO_COPY s3://YOUR_BUCKET_NAME/DIRECTORY_PATH/
 ```
 
 where,
-* `FILE_TO_COPY` should be replaced with the actual name of the `.env` file you created (e.g. `staging.env`, `production.env`)
+* `FILE_TO_COPY` should be replaced with the actual name of the `.env` file on you local file system with the name you assigned (e.g. `staging.env`, `production.env`)
 * `YOUR_BUCKET_NAME` should be replaced with the name you assigned for the S3 bucket in the prerequisites parameter file (See [[Set prerequisites parameters]]).
-* `DIRECTORY_PATH` is the path where the file should live in S3.  Do not add if the file should live at root.  
+* `DIRECTORY_PATH` is the path where the file should live in S3.  Do not add a `DIRECTORY_PATH` if the file should live at root.  
 
 | |
 | --- |
@@ -137,7 +140,7 @@ aws s3 cp agrovoc_direct_validation.yml s3://lookup_bucket/authorities/linked_da
 
 Reference: [Uploading objects to S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html)
 
-The following are the basic steps at the time of writing.  Refer to the reference for up to date information.
+The following are the basic steps, at the time of writing, for uploading files through the S3 Console.  Refer to the reference for up to date information.
 
 * Open [S3 Console](https://s3.console.aws.amazon.com/s3/home)
 * Select the appropriate bucket from the list of Buckets
