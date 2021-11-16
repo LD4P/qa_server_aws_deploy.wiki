@@ -46,13 +46,19 @@ Follow other notes in `env.example` to determine if there are other changes you 
 Copy the `.env` file in the root of the S3 bucket created by the `aws-resources.yaml` template.  See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
 
 
-## Upload authority files in S3
+### Upload authority files in S3
 
-Authorities are select in by placing the authority config files and associated files for the authorities you want to support under the `/authorities` directory in S3.  Specific locations under `/authorities/` is dependent on the type of authority. See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
+Authorities are select-in by placing the authority config files and associated files for the authorities you want to support under the `/authorities/` directory in S3.  Specific locations under `/authorities/` are dependent on the type of authority. 
 
-By placing authority files under the `/athorities/` directory in S3, the files will be copied to EFS through datasync.
+By placing authority files under the `/authorities/` directory in S3, the files will be copied to EFS through datasync.
 
-### linked data authorities
+| |
+| --- |
+| ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _You must copy in at least one authority for the application to function._ |
+
+See [How to copy files to S3](#How-to-copy-files-to-S3) for more information on the copy process.
+
+#### linked data authorities
 
 Reference: [Using the Linked Data module to access authorities](https://github.com/samvera/questioning_authority/wiki/Using-the-Linked-Data-module-to-access-authorities)
 
@@ -70,7 +76,7 @@ Copy each associated scenario file `AUTHORITY_NAME_validation.yml` (e.g. `agrovo
 /authorities/linked_data/scenarios/
 ```
 
-### local authorities
+#### local authorities
 
 Reference: [Creating a custom controlled vocabulary via YAML](https://github.com/samvera/questioning_authority/wiki/Creating-a-custom-controlled-vocabulary-via-YAML)
 
@@ -80,6 +86,21 @@ Local authorities are simple controlled vocabularies with terms defined in a `.y
 /authorities/
 ```  
 
+#### updating supported authorities
+
+To no longer support an authority, remove its associated files from the `/authorities/` folder in the S3 bucket.
+
+To add support for new authorities, add their associated files to the `/authorities/` folder in the S3 bucket.
+
+### Create directory for database files
+
+There needs to be a directory off the root named `db-mysql-data`.  This will be used by the MariaDB database for the database files. To create the folder in your S3 bucket:
+
+* Open [S3 Console](https://s3.console.aws.amazon.com/s3/home)
+* Select the appropriate bucket from the list of Buckets
+* Click **Create folder** to create a folder and name it `db-mysql-data`)
+
+
 ### About EFS and DataSync
 
 The final step is for the contents of the S3 bucket to get copied to the EFS drive. This task is handled by an AWS service called DataSync, which was configured for you when you ran the resource allocation template. The DataSync task will automatically upload the contents of the authorities folder into the EFS drive, where the application can read the authority files it contains, and it will keep uploading the contents of the S3 bucket once an hour. 
@@ -88,6 +109,7 @@ If you want to add more authority files to the application, DataSync will copy t
 
 If you don't want to wait an hour, you can manually run the DataSync task from the web console. To do that, open up your AWS account's [DataSync web console](https://console.aws.amazon.com/datasync/home) and you will see a list of Task IDs. One of those Task IDs should match the S3ToEfsTask output from the resource allocation template; click on it to open up the task. Next you should see an **Overview** pane showing the last time the task was run. Below that are several tabs; the **Location** tab should show a **Source location** pane specifying your S3 bucket, and a **Destination location** pane with the EFS drive. The "File share" listed for the EFS drive should match the VolumeId output from the resource allocation template. At the top of this page you should see a **Start** menu. Click on it and then select "Start with defaults" to run the task. This will immediately begin copying the contents of the S3 bucket to the EFS drive.
 
+----
 
 ## How to copy files to S3
 
