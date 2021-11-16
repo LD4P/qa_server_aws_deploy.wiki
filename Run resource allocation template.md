@@ -50,7 +50,8 @@ If status reports as:
 
 You should also see a list of `"Outputs"` that include the resources created in the stack (e.g. S3 bucket, EFS mount)
 
-You can get more information about errors and created resources in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home)
+You can get more information about errors and created resources in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home).  See [Validation and Outputs](#Validation-and-Outputs) section for more information.
+
 
 ### Delete the resource stack
 
@@ -58,6 +59,24 @@ Reference: [AWS cloudformation - delete-stack command](https://docs.aws.amazon.c
 
 During initial testing, you may have the need to recreate the resource stack.  Before running the `create-stack` command again, you will first need to delete the stack.
 
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) Before attempting to delete the stack, the S3 bucket must be empty or the delete will fail.  You will not see this on the command line.  You will need to view the status in the CloudFormation console_ |
+
+
+Empty the S3 bucket:
+```
+aws s3 rm s3://lookup-bucket/ --recursive
+```
+where,
+* `lookup-bucket` - is the name assigned in section [S3 Bucket](Set-resources-parameters#S3-Bucket) in [[Set resources parameters]]
+
+Confirm the bucket is empty:
+```
+aws s3 ls s3://lookup-bucket/
+```
+
+Delete the stack:
 ```
 aws cloudformation delete-stack --stack-name lookup-resources
 ```
@@ -67,6 +86,8 @@ where,
 | |
 | --- |
 | ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Running this command cannot be undone.  The resources will be destroyed._ |
+
+You can check teh status of the delete process and get more information about errors in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home).  See [Validation and Outputs](#Validation-and-Outputs) section for more information.
 
 
 ## Validation and Outputs
@@ -78,7 +99,9 @@ You can confirm the status of the stack creation process and get information abo
 * click on the stack's name
 * click on the Outputs tab
 
-From Outputs tab, make note of the following as this information will be needed in later steps.
+If something went wrong, the stack will `ROLLBACK`.  You can get more information in the Events and Resources tabs.
+
+If the status for the stack is `CREATE_COMPLETE`, you are ready to continue with the deploy.  From Outputs tab, make note of the following as this information will be needed in later steps.
 
 * AuthorityAccessPointId
 * DatabaseAccessPointId

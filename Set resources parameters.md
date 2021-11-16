@@ -18,7 +18,7 @@ You will need a VPC and 2 subnets created in advance. Once you have the IDs, you
 
 | |
 | - |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Typically, your AWS Administrator will create these for you.  You can request the VPC ID and Subnet IDs to use. See the reference document for more information if your institution does not provide these services._ |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Typically, your AWS Administrator will provide these to you.  See the reference document for more information if your institution does not provide these services._ |
 
 
 ### S3 Bucket
