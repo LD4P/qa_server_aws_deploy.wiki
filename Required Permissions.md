@@ -201,9 +201,18 @@ Return to the IAM role screen and find the policy you have just created, and sel
 
 Once the role has been created, click on it to view the role summary page, and the first item will be the `"Role ARN"`, copy it. You should now be able to pass the arn of this role from `lookup-mgr-user` to CloudFormation using the command line, like this:
 
-`aws cloudformation create-stack --stack-name qa-server --profile lookup-mgr-user --role-arn arn:aws:iam::<your_account_id>:role/lookup-mgr-role`
+```
+aws cloudformation create-stack --stack-name qa-server 
+    --profile lookup-mgr-user 
+    --role-arn arn:aws:iam::<your_account_id>:role/lookup-mgr-role`
+```
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _This example shows permissions related parameters.  Full examples of the command to execute reside in the documents that have instructions about each template._ |
 
 This user and role can now be used to create and make any updates to the stack, including deleting the stack if necessary.
+
 
 #### Information to provide the user who will run the templates
 
