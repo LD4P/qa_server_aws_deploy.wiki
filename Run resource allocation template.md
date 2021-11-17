@@ -4,9 +4,17 @@
 
 Reference: [AWS cloudformation commands](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/)
 
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _All commands are written to be run in the `deploy-templates` directory.  You can run them from another location, but will need to update the file paths accordingly._ |
+
 ### Create the resource stack
 
 Reference: [AWS cloudformation - create-stack command](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack.html)
+
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _The command is shown with example values for parameters.  See the descriptions below the command for information on how to determine the correct values to use._ |
 
 The command to create the stack that allocates resources is...
 
@@ -28,7 +36,12 @@ where,
 
 | |
 | --- |
-| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) If you used a name other than `.resources-parameters.env`, pass that name as `--parameters`._ |
+| ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: The command will likely fail if you try to execute it across multiple lines.  It is separated into multiple lines for readability.  Substitute your values into the single line command below._ |
+
+For your convenience, the following command is single line with default values (you will still need to substitute your value for `--role-arn`):
+```
+aws cloudformation create-stack --stack-name lookup-resources --profile lookup-cloudformation-user --template-body file://./aws-resources.yaml --parameters file://./resources-parameters.env --role-arn arn:aws:iam::<your_account_id>:role/lookup-cloudformation-role --capabilities CAPABILITY_IAM
+```
 
 
 ### Check the status of the resource stack
@@ -97,6 +110,8 @@ You can check teh status of the delete process and get more information about er
 
 ## Validation and Outputs
 
+### Check the status
+
 You can confirm the status of the stack creation process and get information about the outputs of the resource allocation template in the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).
 
 * find the stack with the name you used for `--stack-name` while executing the `create-stack` command
@@ -105,6 +120,8 @@ You can confirm the status of the stack creation process and get information abo
 * click on the Outputs tab
 
 If something went wrong, the stack will `ROLLBACK`.  You can get more information in the Events and Resources tabs.
+
+### View the outputs
 
 If the status for the stack is `CREATE_COMPLETE`, you are ready to continue with the deploy.  From Outputs tab, make note of the following as this information will be needed in later steps.
 
