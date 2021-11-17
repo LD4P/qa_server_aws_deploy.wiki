@@ -1,6 +1,11 @@
 [back to Overview](Home)
 
-## Set values in `parameters.env`
+## Set values in `deploy-parameters.env`
+
+This section describes how to set parameters in `deploy-parameters.env`.  The env file is read by `aws-deploy.yaml` to deploy the application.
+
+Copy `deploy-parameters.env.example` and name it with a `.env` extension (e.g. `deploy-parameters.env`).  Edit this file and update parameter values as instructed in the following steps.
+
 
 ### AWS VPC ID and Subnet Ids
 
