@@ -40,7 +40,6 @@ aws_secret_access_key = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 The AWS Administrator will also provide you with:
 * role-arn - the value to use for `--role-arn` when executing the commands to run the templates (e.g. `arn:aws:iam::<your_account_id>:role/lookup-mgr-role`)
-```
 
 ---
 
@@ -83,6 +82,7 @@ Select "Attach existing policies directly" and then click "Create policy". Click
      ]
  }
 ```
+
 This policy will allow the user to launch, update, and delete the CloudFormation stacks that are defined by the templates in this repository. Click "Next:Tags" and then "Next:Review" to create the policy, giving the policy an appropriate name. Return to your IAM user screen and find the policy you have just created, and select it to assign the policy to your user. Then click "Next:Tags", then "Next:Review", and finally "Create user".
 
 Download the *access key ID* and the *secret access key* for the user and provide them to the person who will be running the templates.  They will need to update their `.aws/credentials` file to add these under a profile name (e.g. `[lookup-cloudformation-user]`).
