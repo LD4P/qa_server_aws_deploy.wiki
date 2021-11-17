@@ -38,10 +38,11 @@ Reference: [AWS cloudformation - describe-stacks command](https://docs.aws.amazo
 To check the status of the resources created by this template, execute the following command.
 
 ```
-aws cloudformation describe-stacks --stack-name lookup-resources
+aws cloudformation describe-stacks --stack-name lookup-resources --profile lookup-cloudformation-user
 ```
 where,
 * `--stack-name` - is the name assigned with the `create-stack` command
+* `--profile` - is the name of the credentials in `.aws/credentials` as setup in [[Required Permissions]]
 
 If status reports as:
 * `"StackStatus": "ROLLBACK_IN_PROGRESS"` - an error occurred
@@ -77,10 +78,11 @@ aws s3 ls s3://lookup-bucket/
 
 Delete the stack:
 ```
-aws cloudformation delete-stack --stack-name lookup-resources
+aws cloudformation delete-stack --stack-name lookup-resources --profile lookup-cloudformation-user
 ```
 where,
 * `--stack-name` - is the name assigned with the `create-stack` command
+* `--profile` - is the name of the credentials in `.aws/credentials` as setup in [[Required Permissions]]
 
 | |
 | --- |
