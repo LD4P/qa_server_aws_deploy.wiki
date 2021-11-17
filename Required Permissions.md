@@ -2,6 +2,8 @@
 
 ## Required Permissions
 
+### General information about require permissions
+
 | |
 | - |
 | ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _There are several steps that require a user with broad permissions.  This user will be referred to throughout the documentation as the AWS Administrator.  This person is commonly part of central IT at an institution._ |
@@ -13,7 +15,15 @@ The person running the templates must have permissions that allow them to provis
 * create EFS mounts
 * set up IAM access roles
 
-Your AWS Administrator will grant you permissions based on the information in this documentation.  Once they grant you access, they will provide you with credentials to add to `.aws/credentials`.  You will need to give the credential a profile name (e.g. lookup-cloudformation-user).  The entry will be in the form:
+Your AWS Administrator will grant you permissions based on the information in this documentation.  
+
+### Steps user who will run the templates needs to complete
+
+#### Setting your credentials for use with the command line interface (CLI)
+
+Reference: [Configuration and creditial file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)
+
+Once the AWS Administrator grants you access, they will provide you with credentials to add to the `.aws/credentials` file.  If this file doesn't exist, see the reference for the correct place to add it based on your operating system. You will need to give the credentials a profile name (e.g. lookup-cloudformation-user).  The entry will be in the form:
 
 ```
 [lookup-cloudformation-user]
@@ -26,22 +36,19 @@ aws_secret_access_key = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 | - |
 | ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _You will need to set the region to the one used by your institution._ |
 
+#### Information required for the command that runs a template
+
 The AWS Administrator will also provide you with:
-* account_id - the value to use for `<your_account_id>`
-* role - the name of the role to use for `<role>`
-
-Together, they will be used as the `role-arn` in the commands that run the templates.  The form of the `role-arn` parameter is...
-
+* role-arn - the value to use for `--role-arn` when executing the commands to run the templates (e.g. `arn:aws:iam::<your_account_id>:role/lookup-mgr-role`)
 ```
---role-arn arn:aws:iam::<your_account_id>:role/<role>
-```
-
 
 ---
 
+### Steps the AWS Administrator will take
+
 The remainder of this document includes information and instructions for the AWS Administrator to create the required permissions.  Provide this document to your AWS Administrator at your institution so they can grant you the permissions you will need to run the templates.
 
-# Permissions for Amazon Web Services (AWS)
+#### Permissions for Amazon Web Services (AWS)
 
 | |
 | --- |
@@ -49,7 +56,7 @@ The remainder of this document includes information and instructions for the AWS
 
 The following IAM policies are intended to provide information for creating a user/role with the least amount of privileges required to run the templates.
 
-# 1. Create User and Add Permissions
+##### Create User and Add Permissions
 
 Use the web console to create an IAM user that will be used to manage the stacks for the lookup server. Click the "Add user" button and name the user. Assign a name to the user (e.g. `lookup-mgr-user`).  The example name will be used throughout this document. You can name this user whatever you like, but for this example we will be naming the user `lookup-mgr-user`. 
 
@@ -86,7 +93,7 @@ Once the user `lookup-mgr-user` is installed in their AWS CLI tool, they should 
 
 However, the template will immediately fail with a permissions error, because the user does not have permissions to create any of the resources within the stacks. That is accomplished by creating a role that has all of those permissions, and the user will pass that role to the service.
 
-# 2. Create CloudFormation Role and Add Permissions
+##### Create CloudFormation Role and Add Permissions
 
 Use the web console to create an IAM role that the service will assume. First, click on the "Create role" button and select "AWS Service", and from the list of services select CloudFormation. Click "Next: Permissions" and then click "Create policy". Click on the JSON tab and paste in the following policy:
 ```
@@ -196,7 +203,12 @@ Once the role has been created, click on it to view the role summary page, and t
 
 `aws cloudformation create-stack --stack-name qa-server --profile lookup-mgr-user --role-arn arn:aws:iam::<your_account_id>:role/lookup-mgr-role`
 
-This user and role is ready to create and make any updates to the stack, including deleting the stack if necessary.
+This user and role can now be used to create and make any updates to the stack, including deleting the stack if necessary.
+
+#### Information to provide the user who will run the templates
+
+* *access key ID* and *secret access key* for user to add to their `.aws/credentials` file
+* *Role ARN* to use as `--role-arn` when executing commands to run templates (e.g. `arn:aws:iam::<your_account_id>:role/lookup-mgr-role`)
 
 ----
 
