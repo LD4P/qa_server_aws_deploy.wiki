@@ -43,7 +43,7 @@ The AWS Administrator will also provide you with:
 
 ---
 
-### Steps the AWS Administrator will take
+### Steps the AWS Administrator needs to complete
 
 The remainder of this document includes information and instructions for the AWS Administrator to create the required permissions.  Provide this document to your AWS Administrator at your institution so they can grant you the permissions you will need to run the templates.
 
