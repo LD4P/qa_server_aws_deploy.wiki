@@ -45,7 +45,7 @@ where,
 * `--profile` - is the name of the credentials in `.aws/credentials` as setup in [[Required Permissions]]
 
 If status reports as:
-* `"StackStatus": "ROLLBACK_IN_PROGRESS"` - an error occurred
+* `"StackStatus": "ROLLBACK_IN_PROGRESS"` or `"ROLLBACK_COMPLETE"` - an error occurred
 * `"StackStatus": "CREATE_IN_PROGRESS"` - the stack was successfully created
 * `"StackStatus": "CREATE_COMPLETE"` - the stack was successfully created
 
