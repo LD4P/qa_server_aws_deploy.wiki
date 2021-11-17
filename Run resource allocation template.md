@@ -53,6 +53,10 @@ You should also see a list of `"Outputs"` that include the resources created in 
 
 You can get more information about errors and created resources in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home).  See [Validation and Outputs](#Validation-and-Outputs) section for more information.
 
+| |
+| --- |
+| ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: If an error occurred, you will need to delete the stack and fix the error before trying to create it again._ |
+
 
 ### Delete the resource stack
 
