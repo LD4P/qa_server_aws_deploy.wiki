@@ -10,6 +10,11 @@ Between executing `aws-resources.yaml` and `aws-deploy.yaml`, there are several 
  
 Make a copy of the application's example `.env` file ([LD4P/qa_server_container/.env.example](https://github.com/LD4P/qa_server_container/blob/dev/.env.example)) and rename it with a name ending in `.env` (e.g. `.env`, `staging.env`, or `production.env`).
 
+| |
+| --- |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _Note that `.env.example` does not live in the `deploy-templates` directory.  You will need to copy it from the [LD4P/qa_server_container](https://github.com/LD4P/qa_server_container) repo which defines the application Docker container._ |
+
+
 #### Update environment variables
 
 ##### application variables
