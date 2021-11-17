@@ -202,7 +202,7 @@ Return to the IAM role screen and find the policy you have just created, and sel
 Once the role has been created, click on it to view the role summary page, and the first item will be the `"Role ARN"`, copy it. You should now be able to pass the arn of this role from `lookup-mgr-user` to CloudFormation using the command line, like this:
 
 ```
-aws cloudformation create-stack --stack-name qa-server 
+aws cloudformation create-stack --stack-name lookup-resources 
     --profile lookup-mgr-user 
     --role-arn arn:aws:iam::<your_account_id>:role/lookup-mgr-role`
 ```
