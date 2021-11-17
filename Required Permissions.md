@@ -2,7 +2,7 @@
 
 ## Required Permissions
 
-### General information about require permissions
+### General information about required permissions
 
 | |
 | - |
@@ -15,7 +15,7 @@ The person running the templates must have permissions that allow them to provis
 * create EFS mounts
 * set up IAM access roles
 
-Your AWS Administrator will grant you permissions based on the information in this documentation.  
+Your AWS Administrator will grant you permissions based on the information in section [Steps the AWS Administrator needs to complete](#Steps-the-AWS-Administrator-needs-to-complete).
 
 ### Steps user who will run the templates needs to complete
 
