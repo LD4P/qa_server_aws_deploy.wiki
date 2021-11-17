@@ -15,4 +15,4 @@ We provide CloudFormation templates that help with the process of deploying an A
   * [[Upload files to S3]]
   * [[Set deploy parameters]]
   * [[Run deploy template]]
-
+  * [[Setup DNS record and SSL cert]]

@@ -32,6 +32,7 @@ The basic steps for the initial deploy to AWS with the templates are:
 * [[Upload files to S3]]
 * [[Set deploy parameters]]
 * [[Run deploy template]]
+* [[Setup DNS record and SSL cert]]
 
 ### Re-deploy
 

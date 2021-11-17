@@ -10,3 +10,4 @@
     * [[Upload files to S3]]
     * [[Set deploy parameters]]
     * [[Run deploy template]]
+    * [[Setup DNS record and SSL cert]]
