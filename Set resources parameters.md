@@ -7,7 +7,7 @@ This section describes how to set parameters in `resources-parameters.env`.  The
 Copy `resources-parameters.env.example` and name it with a `.env` extension (e.g. `resources-parameters.env`).  Edit this file and update parameter values as instructed in the following steps.
 
 
-### AWS VPC ID
+### AWS VPC ID and Subnet Ids
 
 Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
 

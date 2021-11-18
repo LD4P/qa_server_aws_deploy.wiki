@@ -22,7 +22,7 @@ Make a copy of the application's example `.env` file ([LD4P/qa_server_container/
 Edit the `.env` file to update the environment variables to match your setup.  Many of the example values can be used as is.  Values you will want to update include:
 
 * RAILS_ENV - set to the environment that the current deploy is creating (e.g. `development`, `staging`, `production`)
-* SECRET_KEY - update the secret key to any UUID that is a random base64 string.  Rails provides tools to do this.  If you have a Rails app, you can use `rake secret` from the command line at the root of the app.
+* SECRET_KEY - update the secret key to any UUID that is a random base64 string.  Rails provides tools to do this.  If you have a Rails app, you can use `rake secret` from the command line at the root of any Rails app.  If not, there are online generators for UUIDs.  Search for `uuid generator`.
 * RELOAD_TOKEN - This allows you to start long running tasks from the web browser by including this token as part of the command.  Update it to a unique alpha-numeric string.
 
 ##### authorities path variable

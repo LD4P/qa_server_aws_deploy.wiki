@@ -54,18 +54,28 @@ The Image Location is the full path to the `ld4p/qa_authority_lookup` container 
 * `"ParameterKey": "ImageLocation"` - URI of image for the application (e.g. "public.ecr.aws/u8a1v5x2/ld4p/qa_authority_lookup:latest")
 
 
-### Volume ID and Access Points
+### EFS Volume ID and Access Points
 
-The Volume ID and Access Points are outputs from the resource allocation template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-resource-allocation-template#Validation-and-Outputs) section in [[Run resource allocation template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys.
+| |
+| - |
+| ![info_24](https://cloud.githubusercontent.com/assets/6855473/13064436/c4b6f706-d420-11e5-99d6-b8a3768a19c9.png) _The EFS Volume ID and Access Points are outputs from the resource allocation template.  You can get the values from the [CloudFormation Console](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringStatus=active&filteringText=&viewNested=true&hideStacks=false).  For more information on locating these values, see [Validation and Outputs](Run-resource-allocation-template#Validation-and-Outputs) section in [[Run resource allocation template]].  Once you have those values, set them as the `"ParameterValue"` for the following keys._ |
+
+#### Volume ID
 
 The VolumeId is the ID of the volume where the database and authority files are stored. This is an EFS volume that must exist for the application to launch. The EFS volume must contain two access points that are specified in the next two parameters.
 
+* `"ParameterKey": "VolumeId"` - Volume ID for the EFS Filesystem (e.g. ""fs-XXXXXXXXXXXXXXXXX") 
+
+#### AuthorityAccessPointId
+
 The AuthorityAccessPointId is the EFS Access Point ID of the volume where the authority files are stored. This will map to the application's authority file volume, and it should contain at least one authority file. If no authority files are found, the application will still launch, and static portions will display, but the Authorities, Check Status, and Monitor Status pages may behave unpredictably.
+
+* `"ParameterKey": "AuthorityAccessPointId"` - EFS Access Point for the authority configuration files (e.g. "fsap-XXXXXXXXXXXXXXXXX")
+
+#### DatabaseAccessPointId
 
 The DatabaseAccessPointId is the EFS Access Point ID of the volume where the database is stored. This can be empty at first launch, and it should be reused in subsequent launches if persistence of the data is desired.
 
-* `"ParameterKey": "VolumeId"` - Volume ID for the EFS Filesystem (e.g. ""fs-XXXXXXXXXXXXXXXXX") 
-* `"ParameterKey": "AuthorityAccessPointId"` - EFS Access Point for the authority configuration files (e.g. "fsap-XXXXXXXXXXXXXXXXX")
 * `"ParameterKey": "DatabaseAccessPointId"` - EFS Access Point for the database (e.g. "fsap-XXXXXXXXXXXXXXXXX")
 
 
