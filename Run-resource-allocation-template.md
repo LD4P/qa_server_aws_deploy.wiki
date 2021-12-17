@@ -105,7 +105,7 @@ where,
 | --- |
 | ![warning_24](https://cloud.githubusercontent.com/assets/6855473/13064699/3f12e116-d423-11e5-8fce-34d5f360ad41.png)  _WARNING: Running this command cannot be undone.  The resources will be destroyed._ |
 
-You can check teh status of the delete process and get more information about errors in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home).  See [Validation and Outputs](#Validation-and-Outputs) section for more information.
+You can check the status of the delete process and get more information about errors in the [CloudFormation Web Console](https://console.aws.amazon.com/cloudformation/home).  See [Validation and Outputs](#Validation-and-Outputs) section for more information.
 
 
 ## Validation and Outputs
