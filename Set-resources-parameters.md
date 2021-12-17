@@ -14,7 +14,7 @@ Reference: [Amazon Virtural Private Cloud - User Guide](https://docs.aws.amazon.
 You will need a VPC and 2 subnets created in advance. Once you have the IDs, you will set them as the `"ParameterValue"` for the following keys.  
 
 * `"ParameterKey": AWSVpcId` - set to the id to the VPC ID (usually provided by your AWS Administrator) (e.g. "vpc-4d4bec2b")
-* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your AWS Administrator) (e.g. "subnet-d7ad4ca1,subnet-83a890da")
+* `"ParameterKey": SubnetIds` - set to a comma separated list of the 2 subnet IDs (usually provided by your AWS Administrator) (e.g. "subnet-d7ad4ca1,subnet-83a890da"). Make sure that the 2 subnets are in different Availability Zones.
 
 | |
 | - |
