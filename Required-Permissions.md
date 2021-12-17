@@ -172,6 +172,7 @@ Use the web console to create an IAM role that the service will assume. First, c
                  "iam:DeleteInstanceProfile",
                  "iam:RemoveRoleFromInstanceProfile",
                  "iam:AddRoleToInstanceProfile",
+                 "iam:AttachRolePolicy",
                  "logs:CreateLogGroup",
                  "logs:PutRetentionPolicy",
                  "logs:DeleteLogGroup",
